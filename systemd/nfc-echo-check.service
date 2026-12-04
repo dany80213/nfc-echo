@@ -1,0 +1,17 @@
+[Unit]
+Description=Controllo scadenza autorizzazione Spotify (NFC Echo)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=__USER__
+WorkingDirectory=__DIR__
+ExecStart=__DIR__/.venv/bin/python check_auth.py
+# 1 = in scadenza: non e' un guasto del servizio
+SuccessExitStatus=1
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=__DIR__

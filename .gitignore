@@ -1,0 +1,14 @@
+# Segreti e stato locale: non vanno mai nel repository
+.env
+tokens.json
+tokens.tmp
+state.json
+*.shortcut
+
+# Python
+.venv/
+__pycache__/
+.pytest_cache/
+
+# macOS
+.DS_Store
